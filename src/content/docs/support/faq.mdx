@@ -1,0 +1,51 @@
+---
+title: FAQ
+description: Frequently asked questions about ClearCMS.
+---
+
+## General
+
+### What is ClearCMS?
+
+ClearCMS is an open-source, developer-first content management system. It provides typed content schemas, auto-generated APIs, and a visual admin dashboard — all built on modern web standards.
+
+### Is ClearCMS free?
+
+Yes. ClearCMS is open source and free to use under the MIT license.
+
+### What databases are supported?
+
+PostgreSQL is the primary supported database. Support for additional databases is planned for future releases.
+
+## Setup & Configuration
+
+### How do I install ClearCMS?
+
+See the [Getting Started](/docs/getting-started/) guide for a quick walkthrough, or the [Installation](/docs/installation/) page for detailed instructions.
+
+### Can I use ClearCMS with my existing frontend?
+
+Yes. ClearCMS exposes REST and GraphQL APIs that any frontend framework can consume — React, Vue, Svelte, Astro, Next.js, and more.
+
+### How do I deploy ClearCMS?
+
+ClearCMS can be deployed to any Node.js hosting provider. We provide first-class support for **Vercel** with zero-config deployment. See the deployment guide for details.
+
+## Troubleshooting
+
+### The dev server won't start
+
+1. Ensure Node.js 18+ is installed: `node --version`
+2. Verify dependencies are installed: `npm install`
+3. Check your `.env` file has a valid `DATABASE_URL`
+4. Ensure PostgreSQL is running and accessible
+
+### I'm getting database connection errors
+
+Verify your `DATABASE_URL` in `.env` is correct and that the database exists:
+
+```bash
+psql $DATABASE_URL -c "SELECT 1"
+```
+
+If you need more help, [contact support](/support/contact/).

@@ -1,0 +1,80 @@
+---
+title: Configuration
+description: Configure ClearCMS to fit your project's needs.
+---
+
+ClearCMS is configured via a `clearcms.config.ts` file at the root of your project.
+
+## Basic Configuration
+
+```ts
+import { defineConfig } from '@clearcms/core';
+
+export default defineConfig({
+  // Your site's public URL
+  siteUrl: 'https://example.com',
+
+  // Content collections
+  collections: {
+    posts: {
+      schema: {
+        title: { type: 'string', required: true },
+        body: { type: 'richtext' },
+        publishedAt: { type: 'datetime' },
+      },
+    },
+  },
+});
+```
+
+## Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | — |
+| `CLEARCMS_SECRET` | JWT signing secret | — |
+| `PORT` | Server port | `4321` |
+| `PUBLIC_URL` | Public-facing URL | `http://localhost:4321` |
+
+## Content Collections
+
+Collections define the shape of your content. Each collection has a schema that validates content on write.
+
+```ts
+collections: {
+  pages: {
+    schema: {
+      title: { type: 'string', required: true },
+      slug: { type: 'slug', from: 'title' },
+      content: { type: 'richtext' },
+      seo: {
+        type: 'object',
+        fields: {
+          metaTitle: { type: 'string' },
+          metaDescription: { type: 'string' },
+        },
+      },
+    },
+  },
+},
+```
+
+## API Configuration
+
+```ts
+export default defineConfig({
+  api: {
+    // Enable or disable the REST API
+    rest: true,
+    // Enable or disable the GraphQL API
+    graphql: true,
+    // Rate limiting
+    rateLimit: {
+      windowMs: 60_000,
+      max: 100,
+    },
+  },
+});
+```
+
+For more advanced configuration, see the [API reference](#).

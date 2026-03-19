@@ -1,0 +1,42 @@
+/* ClearCMS Design Tokens — matching @clearcms/cc-tokens */
+
+:root {
+	--sl-color-accent-low: #e0e7ff;    /* indigo-100 */
+	--sl-color-accent: #6366f1;         /* indigo-500 — primary brand */
+	--sl-color-accent-high: #312e81;    /* indigo-900 */
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #f1f5f9;         /* slate-100 */
+	--sl-color-gray-2: #e2e8f0;         /* slate-200 */
+	--sl-color-gray-3: #94a3b8;         /* slate-400 */
+	--sl-color-gray-4: #475569;         /* slate-600 */
+	--sl-color-gray-5: #1e293b;         /* slate-800 */
+	--sl-color-gray-6: #0f172a;         /* slate-900 */
+	--sl-color-black: #020617;          /* slate-950 */
+
+	--sl-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	--sl-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #312e81;     /* indigo-900 */
+	--sl-color-accent: #818cf8;         /* indigo-400 */
+	--sl-color-accent-high: #e0e7ff;    /* indigo-100 */
+	--sl-color-white: #0f172a;          /* slate-900 */
+	--sl-color-gray-1: #1e293b;         /* slate-800 */
+	--sl-color-gray-2: #334155;         /* slate-700 */
+	--sl-color-gray-3: #64748b;         /* slate-500 */
+	--sl-color-gray-4: #94a3b8;         /* slate-400 */
+	--sl-color-gray-5: #e2e8f0;         /* slate-200 */
+	--sl-color-gray-6: #f1f5f9;         /* slate-100 */
+	--sl-color-black: #f8fafc;          /* slate-50 */
+}
+
+/* Logo sizing in header */
+.site-title img {
+	height: 2rem;
+}
+
+/* Starlight hero section styling */
+.hero {
+	border-bottom: 1px solid var(--sl-color-gray-2);
+}

@@ -1,0 +1,64 @@
+---
+title: Installation
+description: Detailed installation instructions for ClearCMS.
+---
+
+## System Requirements
+
+| Requirement | Minimum | Recommended |
+|-------------|---------|-------------|
+| Node.js     | 18.x    | 20.x+      |
+| npm         | 9.x     | 10.x+      |
+| Database    | PostgreSQL 14 | PostgreSQL 16 |
+
+## Installation Methods
+
+### Using the CLI (recommended)
+
+```bash
+npm install -g @clearcms/cli
+clearcms init my-project
+```
+
+### Manual Setup
+
+1. Clone the starter template:
+
+```bash
+npx degit clearcms/starter my-project
+cd my-project
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Set up your environment:
+
+```bash
+cp .env.example .env
+```
+
+4. Configure your database connection in `.env`:
+
+```ini
+DATABASE_URL=postgresql://user:password@localhost:5432/clearcms
+```
+
+5. Run database migrations:
+
+```bash
+npm run db:migrate
+```
+
+## Verify Installation
+
+Run the development server to confirm everything is working:
+
+```bash
+npm run dev
+```
+
+Visit `http://localhost:4321` — you should see the ClearCMS dashboard.
