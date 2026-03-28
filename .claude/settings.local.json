@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Edit(*)",
+      "Write(*)",
+      "Agent(*)",
+      "Skill(*)",
+      "mcp__claude_ai_Plane__*",
+      "mcp__claude-in-chrome__*"
+    ],
+    "deny": [
+      "Bash(taskkill //F //IM node.exe*)",
+      "Bash(*kill.*node*)",
+      "Bash(*rm -rf /*)"
+    ]
+  }
+}
